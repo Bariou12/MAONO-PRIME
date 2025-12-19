@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { MaonoLogo } from "./MaonoLogo";
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
+import Link from "next/link";
 
 export function Navbar() {
   return (
@@ -11,7 +12,7 @@ export function Navbar() {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-0 left-0 right-0 z-40 px-6 py-8 md:px-12 flex justify-between items-center mix-blend-difference"
+      className="fixed top-0 left-0 right-0 z-40 px-6 py-8 md:px-12 flex justify-between items-center mix-blend-difference text-white"
     >
       <MaonoLogo />
       
@@ -38,5 +39,3 @@ export function Navbar() {
     </motion.header>
   );
 }
-
-import Link from "next/link";
