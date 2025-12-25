@@ -9,18 +9,23 @@ import { ArrowRight } from "lucide-react";
 
 function Scene() {
   return (
-    <Float speed={2} rotationIntensity={1} floatIntensity={1}>
-      <Sphere args={[1, 100, 100]} scale={2.4}>
-        <MeshDistortMaterial
-          color="#96897B"
-          speed={3}
-          distort={0.4}
-          radius={1}
-          metalness={0.8}
-          roughness={0.2}
-        />
-      </Sphere>
-    </Float>
+    <>
+      <ambientLight intensity={1.5} />
+      <pointLight position={[10, 10, 10]} intensity={2} />
+      <spotLight position={[-10, 10, 10]} angle={0.15} penumbra={1} intensity={2} />
+      <Float speed={2} rotationIntensity={1} floatIntensity={1}>
+        <Sphere args={[1, 100, 100]} scale={2.4}>
+          <MeshDistortMaterial
+            color="#96897B"
+            speed={3}
+            distort={0.4}
+            radius={1}
+            metalness={0.8}
+            roughness={0.2}
+          />
+        </Sphere>
+      </Float>
+    </>
   );
 }
 
@@ -30,9 +35,6 @@ export function Hero() {
       {/* 3D Background */}
       <div className="absolute inset-0 z-0">
         <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
-          <ambientLight intensity={1.5} />
-          <pointLight position={[10, 10, 10]} intensity={2} />
-          <spotLight position={[-10, 10, 10]} angle={0.15} penumbra={1} intensity={2} />
           <Suspense fallback={null}>
             <Scene />
           </Suspense>
