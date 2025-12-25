@@ -16,17 +16,22 @@ export function Navbar() {
     >
       <MaonoLogo />
       
-      <nav className="hidden md:flex items-center gap-12">
-        {["L'Agence", "Réalisations", "Écosystème", "Impact"].map((item) => (
-          <Link
-            key={item}
-            href={`#${item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")}`}
-            className="text-sm font-medium hover:text-accent transition-colors duration-300"
-          >
-            {item}
-          </Link>
-        ))}
-      </nav>
+        <nav className="hidden md:flex items-center gap-12">
+          {[
+            { name: "L'Agence", href: "/agence" },
+            { name: "Réalisations", href: "/#realisations" },
+            { name: "Écosystème", href: "/#ecosysteme" },
+            { name: "Impact", href: "/#impact" }
+          ].map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              className="text-sm font-medium hover:text-accent transition-colors duration-300"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
 
       <div className="flex items-center gap-4">
         <Button variant="ghost" className="hidden md:flex text-sm border border-white/10 hover:border-accent rounded-full px-6">
