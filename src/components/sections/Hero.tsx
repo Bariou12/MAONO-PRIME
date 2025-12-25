@@ -9,12 +9,13 @@ import { ArrowRight } from "lucide-react";
 
 function Scene() {
   return (
-    <>
+    <group>
       <ambientLight intensity={1.5} />
       <pointLight position={[10, 10, 10]} intensity={2} />
       <spotLight position={[-10, 10, 10]} angle={0.15} penumbra={1} intensity={2} />
       <Float speed={2} rotationIntensity={1} floatIntensity={1}>
-        <Sphere args={[1, 100, 100]} scale={2.4}>
+        <mesh scale={2.4}>
+          <sphereGeometry args={[1, 100, 100]} />
           <MeshDistortMaterial
             color="#96897B"
             speed={3}
@@ -23,9 +24,9 @@ function Scene() {
             metalness={0.8}
             roughness={0.2}
           />
-        </Sphere>
+        </mesh>
       </Float>
-    </>
+    </group>
   );
 }
 
