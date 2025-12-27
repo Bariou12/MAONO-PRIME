@@ -19,6 +19,7 @@ export interface Project {
     author: string;
     role: string;
   };
+  mainImage: string;
   gallery?: string[];
   nextProject?: string;
   prevProject?: string;
@@ -54,6 +55,12 @@ export const projects: Project[] = [
     location: "Bangui, Lomé",
     duration: "18 mois",
     technologies: ["Odoo", "PostgreSQL", "Python", "Docker", "AWS"],
+    mainImage: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop"
+    ],
     nextProject: "alea-park",
     prevProject: "asky-airlines"
   },
@@ -86,6 +93,12 @@ export const projects: Project[] = [
     location: "Lomé, Togo",
     duration: "8 mois",
     technologies: ["Odoo", "React", "Node.js", "PostgreSQL"],
+    mainImage: "https://images.unsplash.com/photo-1540553016722-983e48a2cd10?q=80&w=2070&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1526676023601-d57585189998?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=2070&auto=format&fit=crop"
+    ],
     nextProject: "yual",
     prevProject: "digital-government-transformation"
   },
@@ -124,6 +137,12 @@ export const projects: Project[] = [
       author: "Aminata K.",
       role: "Commerçante, Lomé"
     },
+    mainImage: "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?q=80&w=2070&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1512428559083-a40113dbb955?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1551288049-bbbda50a13af?q=80&w=2070&auto=format&fit=crop"
+    ],
     nextProject: "mji",
     prevProject: "alea-park"
   },
@@ -157,6 +176,12 @@ export const projects: Project[] = [
     location: "Togo, Côte d'Ivoire",
     duration: "10 mois",
     technologies: ["Flutter", "Firebase", "Google Maps API", "Node.js"],
+    mainImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=2033&auto=format&fit=crop"
+    ],
     nextProject: "clinique-biasa",
     prevProject: "yual"
   },
@@ -190,6 +215,12 @@ export const projects: Project[] = [
     location: "Lomé, Togo",
     duration: "6 mois",
     technologies: ["Odoo Health", "PostgreSQL", "Python", "Docker"],
+    mainImage: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1538108149393-fdfd816958d5?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2070&auto=format&fit=crop"
+    ],
     nextProject: "calebasse-magazine",
     prevProject: "mji"
   },
@@ -223,6 +254,12 @@ export const projects: Project[] = [
     location: "Paris, France",
     duration: "4 mois",
     technologies: ["Adobe Creative Suite", "Figma", "InDesign"],
+    mainImage: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=2070&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1509343256512-d77a5cb3791b?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=2074&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1586339949916-3e9457bed613?q=80&w=2070&auto=format&fit=crop"
+    ],
     nextProject: "cyber-defense-africa",
     prevProject: "clinique-biasa"
   },
@@ -256,6 +293,12 @@ export const projects: Project[] = [
     location: "Lomé, Togo",
     duration: "5 mois",
     technologies: ["Figma", "Adobe Creative Suite", "Webflow"],
+    mainImage: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2070&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1510511459019-5dee995ad3ff?q=80&w=2070&auto=format&fit=crop"
+    ],
     nextProject: "asky-airlines",
     prevProject: "calebasse-magazine"
   },
@@ -289,6 +332,12 @@ export const projects: Project[] = [
     location: "Lomé, Togo",
     duration: "Partenariat continu",
     technologies: ["Adobe Creative Suite", "After Effects", "Premiere Pro"],
+    mainImage: "https://images.unsplash.com/photo-1436491865332-7a61a109c0f2?q=80&w=2070&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1542296332-2e4473faf563?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1520437358207-323b43b50729?q=80&w=2070&auto=format&fit=crop"
+    ],
     nextProject: "digital-government-transformation",
     prevProject: "cyber-defense-africa"
   }
