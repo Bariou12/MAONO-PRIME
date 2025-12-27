@@ -19,7 +19,7 @@ export function Navbar() {
         <nav className="hidden md:flex items-center gap-12">
           {[
             { name: "L'Agence", href: "/agence" },
-            { name: "Réalisations", href: "/#realisations" },
+            { name: "Réalisations", href: "/realisations" },
             { name: "Écosystème", href: "/#ecosysteme" },
             { name: "Impact", href: "/#impact" }
           ].map((item) => (
