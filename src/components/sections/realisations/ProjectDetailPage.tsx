@@ -44,20 +44,16 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
           className="absolute inset-0"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-background to-background" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <motion.span 
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 0.05, scale: 1 }}
-              transition={{ duration: 1.5, ease: "easeOut" }}
-              className="font-display text-[30vw] font-bold text-white select-none"
-            >
-              {project.title.charAt(0)}
-            </motion.span>
-          </div>
+          <div className="absolute inset-0 bg-black/40 z-10" />
+          <img 
+            src={project.mainImage} 
+            alt={project.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/20 to-background z-20" />
         </motion.div>
 
-        <div className="relative z-10 h-full flex flex-col justify-end pb-20 px-6 md:px-12 lg:px-24">
+        <div className="relative z-30 h-full flex flex-col justify-end pb-20 px-6 md:px-12 lg:px-24">
           <div className="max-w-7xl mx-auto w-full">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
