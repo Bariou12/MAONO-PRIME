@@ -21,19 +21,15 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     >
       <Link href={`/realisations/${project.slug}`} className="block">
         <div className="relative aspect-[4/5] bg-secondary/50 rounded-2xl overflow-hidden mb-6 border border-white/5 transition-all duration-500 group-hover:border-accent/30 group-hover:scale-[1.02]">
-          <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-40 group-hover:opacity-60 transition-opacity" />
+          <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
           
-          <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
-            <motion.span 
-              className="font-display text-[12rem] font-bold text-white/5 group-hover:text-white/10 transition-colors duration-500 select-none"
-              initial={{ scale: 1 }}
-              whileHover={{ scale: 1.1 }}
-            >
-              {project.title.charAt(0)}
-            </motion.span>
-          </div>
+          <img 
+            src={project.mainImage} 
+            alt={project.title}
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
 
-          <div className="absolute top-6 left-6 right-6 flex justify-between items-start opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
+          <div className="absolute top-6 left-6 right-6 flex justify-between items-start z-20 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
             <span className="px-3 py-1 text-[8px] uppercase tracking-widest bg-black/50 backdrop-blur-md border border-white/10 rounded-full text-white/70">
               {project.category}
             </span>
