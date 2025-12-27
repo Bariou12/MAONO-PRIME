@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ProjectCard } from "./ProjectCard";
+import { ProjectDetail } from "./ProjectDetail";
 
 const projects = [
   {
@@ -21,8 +23,7 @@ const projects = [
       "Meilleure gouvernance"
     ],
     status: "En cours",
-    category: "institutions",
-    featured: true
+    category: "institutions"
   },
   {
     id: "alea",
@@ -41,8 +42,7 @@ const projects = [
       "Meilleure visibilité managériale"
     ],
     status: "Terminé",
-    category: "entreprises",
-    featured: true
+    category: "entreprises"
   },
   {
     id: "yual",
@@ -61,8 +61,7 @@ const projects = [
       "Gain de temps opérationnel"
     ],
     status: "Terminé",
-    category: "produits",
-    featured: true
+    category: "produits"
   },
   {
     id: "mji",
@@ -81,8 +80,7 @@ const projects = [
       "Optimisation des ressources"
     ],
     status: "Terminé",
-    category: "produits",
-    featured: true
+    category: "produits"
   },
   {
     id: "biasa",
@@ -101,8 +99,7 @@ const projects = [
       "Meilleure gestion interne"
     ],
     status: "Terminé",
-    category: "entreprises",
-    featured: true
+    category: "entreprises"
   },
   {
     id: "calebasse",
@@ -121,8 +118,7 @@ const projects = [
       "Cohérence éditoriale"
     ],
     status: "Terminé",
-    category: "branding",
-    featured: false
+    category: "branding"
   },
   {
     id: "cyberdefense",
@@ -141,8 +137,7 @@ const projects = [
       "Cohérence multi-canal"
     ],
     status: "Terminé",
-    category: "branding",
-    featured: false
+    category: "branding"
   },
   {
     id: "asky",
@@ -161,8 +156,7 @@ const projects = [
       "Image premium consolidée"
     ],
     status: "Terminé",
-    category: "branding",
-    featured: false
+    category: "branding"
   }
 ];
 
@@ -171,26 +165,27 @@ interface ProjectsGridProps {
 }
 
 export function ProjectsGrid({ activeFilter }: ProjectsGridProps) {
+  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+
   const filteredProjects = activeFilter === "all" 
     ? projects 
     : projects.filter(p => p.category === activeFilter);
 
   return (
-    <section className="py-16 px-6">
+    <section className="py-24 px-6">
       <div className="max-w-7xl mx-auto">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeFilter}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+          <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+              <ProjectCard 
+                key={project.id} 
+                project={project} 
+                index={index} 
+                onClick={() => setSelectedProject(project)}
+              />
             ))}
-          </motion.div>
-        </AnimatePresence>
+          </AnimatePresence>
+        </div>
 
         {filteredProjects.length === 0 && (
           <motion.div
@@ -202,6 +197,11 @@ export function ProjectsGrid({ activeFilter }: ProjectsGridProps) {
           </motion.div>
         )}
       </div>
+
+      <ProjectDetail 
+        project={selectedProject} 
+        onClose={() => setSelectedProject(null)} 
+      />
     </section>
   );
 }
