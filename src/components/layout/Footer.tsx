@@ -24,14 +24,14 @@ export function Footer() {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-6">Navigation</h4>
               <ul className="space-y-4">
-                {[
-                  { name: "A propos", href: "/agence" },
-                  { name: "Expertises", href: "/expertises" },
-                  { name: "Intégration Odoo", href: "/expertises#odoo" },
-                  { name: "Réalisations", href: "/realisations" },
-                  { name: "Carrières", href: "/#carrieres" },
-                  { name: "Contact", href: "/#contact" }
-                ].map((item) => (
+                  {[
+                    { name: "A propos", href: "/agence" },
+                    { name: "Expertises", href: "/expertises" },
+                    { name: "Intégration Odoo", href: "/expertises/odoo" },
+                    { name: "Réalisations", href: "/realisations" },
+                    { name: "Carrières", href: "/#carrieres" },
+                    { name: "Contact", href: "/#contact" }
+                  ].map((item) => (
                 <li key={item.name}>
                   <Link href={item.href} className="hover:text-accent transition-colors">{item.name}</Link>
                 </li>
