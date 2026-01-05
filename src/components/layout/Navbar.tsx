@@ -16,15 +16,15 @@ export function Navbar() {
     >
       <MaonoLogo />
       
-        <nav className="hidden md:flex items-center gap-12">
-          {[
-            { name: "A propos", href: "/agence" },
-            { name: "Expertises", href: "/#expertises" },
-            { name: "Intégration Odoo", href: "/#odoo" },
-            { name: "Réalisations", href: "/realisations" },
-            { name: "Carrières", href: "/#carrieres" },
-            { name: "Contact", href: "/#contact" }
-          ].map((item) => (
+          <nav className="hidden md:flex items-center gap-12">
+            {[
+              { name: "A propos", href: "/agence" },
+              { name: "Expertises", href: "/expertises" },
+              { name: "Intégration Odoo", href: "/expertises#odoo" },
+              { name: "Réalisations", href: "/realisations" },
+              { name: "Carrières", href: "/#carrieres" },
+              { name: "Contact", href: "/#contact" }
+            ].map((item) => (
             <Link
               key={item.name}
               href={item.href}
