@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function Footer() {
   return (
     <footer className="bg-charcoal pt-32 pb-12 px-6 md:px-24">
@@ -22,9 +24,16 @@ export function Footer() {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-6">Navigation</h4>
             <ul className="space-y-4">
-              {["L'Agence", "Réalisations", "Écosystème", "Labs", "Contact"].map((item) => (
-                <li key={item}>
-                  <a href="#" className="hover:text-accent transition-colors">{item}</a>
+              {[
+                { name: "A propos", href: "/agence" },
+                { name: "Expertises", href: "/#expertises" },
+                { name: "Intégration Odoo", href: "/#odoo" },
+                { name: "Réalisations", href: "/realisations" },
+                { name: "Carrières", href: "/#carrieres" },
+                { name: "Contact", href: "/#contact" }
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className="hover:text-accent transition-colors">{item.name}</Link>
                 </li>
               ))}
             </ul>
