@@ -3,6 +3,8 @@ import { Footer } from "@/components/layout/Footer";
 import { CustomCursor } from "@/components/layout/CustomCursor";
 import { ExpertiseDetailHero } from "@/components/sections/expertise-detail/ExpertiseDetailHero";
 import { ExpertiseDetailContext } from "@/components/sections/expertise-detail/ExpertiseDetailContext";
+import { ExpertiseDetailLogos } from "@/components/sections/expertise-detail/ExpertiseDetailLogos";
+import { ExpertiseDetailPartner } from "@/components/sections/expertise-detail/ExpertiseDetailPartner";
 import { ExpertiseDetailMethod } from "@/components/sections/expertise-detail/ExpertiseDetailMethod";
 import { ExpertiseDetailScope } from "@/components/sections/expertise-detail/ExpertiseDetailScope";
 import { ExpertiseDetailStack } from "@/components/sections/expertise-detail/ExpertiseDetailStack";
@@ -10,34 +12,60 @@ import { ExpertiseDetailImpact } from "@/components/sections/expertise-detail/Ex
 import { ExpertiseDetailTarget } from "@/components/sections/expertise-detail/ExpertiseDetailTarget";
 import { ExpertiseDetailWhy } from "@/components/sections/expertise-detail/ExpertiseDetailWhy";
 import { ExpertiseDetailCTA } from "@/components/sections/expertise-detail/ExpertiseDetailCTA";
-import { ExpertiseDetailLogos } from "@/components/sections/expertise-detail/ExpertiseDetailLogos";
-import { ExpertiseDetailPartner } from "@/components/sections/expertise-detail/ExpertiseDetailPartner";
+import { 
+  Search, 
+  Layout, 
+  Settings, 
+  Rocket, 
+  Users, 
+  RefreshCcw,
+  Database,
+  Code2,
+  Zap,
+  BarChart3,
+  Globe,
+  ShieldCheck,
+  Building2,
+  Store,
+  Network,
+  TrendingUp,
+  Cpu,
+  Layers,
+  FileCode2,
+  Cloud
+} from "lucide-react";
 
 export default function OdooExpertisePage() {
   const methodSteps = [
     {
       title: "Analyse & Cartographie",
-      description: "Nous analysons vos besoins réels et cartographions vos processus métiers existants pour identifier les leviers d'optimisation."
+      description: "Nous analysons vos besoins réels et cartographions vos processus métiers existants pour identifier les leviers d'optimisation.",
+      icon: Search
     },
     {
       title: "Conception de l'Architecture",
-      description: "Définition d'une structure Odoo sur mesure, alignée sur vos objectifs de croissance et de performance."
+      description: "Définition d'une structure Odoo sur mesure, alignée sur vos objectifs de croissance et de performance.",
+      icon: Layout
     },
     {
       title: "Configuration & Personnalisation",
-      description: "Mise en place des modules standards et développement de fonctionnalités spécifiques pour répondre à vos particularités."
+      description: "Mise en place des modules standards et développement de fonctionnalités spécifiques pour répondre à vos particularités.",
+      icon: Settings
     },
     {
       title: "Déploiement & Tests",
-      description: "Mise en production progressive avec une phase de tests rigoureuse pour garantir la stabilité du système."
+      description: "Mise en production progressive avec une phase de tests rigoureuse pour garantir la stabilité du système.",
+      icon: Rocket
     },
     {
       title: "Formation des Équipes",
-      description: "Accompagnement de vos collaborateurs pour assurer une adoption rapide et efficace du nouvel outil."
+      description: "Accompagnement de vos collaborateurs pour assurer une adoption rapide et efficace du nouvel outil.",
+      icon: Users
     },
     {
       title: "Support & Évolution",
-      description: "Maintenance continue et évolutions fonctionnelles pour adapter le système à vos nouveaux besoins."
+      description: "Maintenance continue et évolutions fonctionnelles pour adapter le système à vos nouveaux besoins.",
+      icon: RefreshCcw
     }
   ];
 
@@ -60,6 +88,7 @@ export default function OdooExpertisePage() {
   const scopes = [
     {
       title: "Nous intervenons sur :",
+      icon: Cpu,
       items: [
         "Intégration et paramétrage Odoo",
         "Développement de modules sur mesure",
@@ -71,6 +100,7 @@ export default function OdooExpertisePage() {
     },
     {
       title: "Modules & Fonctionnalités",
+      icon: Layers,
       items: [
         "CRM, Ventes & Achats",
         "Stocks & Gestion d'Inventaire",
@@ -82,12 +112,12 @@ export default function OdooExpertisePage() {
   ];
 
   const technologies = [
-    { name: "Odoo v15 - v18" },
-    { name: "Python" },
-    { name: "PostgreSQL" },
-    { name: "JavaScript / OWL" },
-    { name: "Docker" },
-    { name: "AWS / Cloud" }
+    { name: "Odoo v15 - v18", icon: Globe },
+    { name: "Python", icon: Code2 },
+    { name: "PostgreSQL", icon: Database },
+    { name: "JavaScript / OWL", icon: FileCode2 },
+    { name: "Docker", icon: Layers },
+    { name: "AWS / Cloud", icon: Cloud }
   ];
 
   const caseStudies = [
@@ -103,24 +133,27 @@ export default function OdooExpertisePage() {
   ];
 
   const targets = [
-    { title: "Institutions & Administrations" },
-    { title: "PME & Grandes Entreprises" },
-    { title: "Organisations Multi-sites" },
-    { title: "Structures en Croissance" }
+    { title: "Institutions & Administrations", icon: ShieldCheck },
+    { title: "PME & Grandes Entreprises", icon: Building2 },
+    { title: "Organisations Multi-sites", icon: Network },
+    { title: "Structures en Croissance", icon: TrendingUp }
   ];
 
   const reasons = [
     {
       title: "Expertise Localisée",
-      description: "Une maîtrise d'Odoo parfaitement adaptée au contexte africain et aux normes OHADA."
+      description: "Une maîtrise d'Odoo parfaitement adaptée au contexte africain et aux normes OHADA.",
+      icon: Globe
     },
     {
       title: "Approche Sur-mesure",
-      description: "Nous ne vendons pas un logiciel, mais une solution qui s'adapte à votre manière de travailler."
+      description: "Nous ne vendons pas un logiciel, mais une solution qui s'adapte à votre manière de travailler.",
+      icon: Zap
     },
     {
       title: "Vision Long Terme",
-      description: "Un accompagnement qui va au-delà du déploiement pour assurer la pérennité de votre système."
+      description: "Un accompagnement qui va au-delà du déploiement pour assurer la pérennité de votre système.",
+      icon: BarChart3
     }
   ];
 
