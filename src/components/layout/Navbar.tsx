@@ -18,10 +18,12 @@ export function Navbar() {
       
         <nav className="hidden md:flex items-center gap-12">
           {[
-            { name: "L'Agence", href: "/agence" },
+            { name: "A propos", href: "/agence" },
+            { name: "Expertises", href: "/#expertises" },
+            { name: "Intégration Odoo", href: "/#odoo" },
             { name: "Réalisations", href: "/realisations" },
-            { name: "Écosystème", href: "/#ecosysteme" },
-            { name: "Impact", href: "/#impact" }
+            { name: "Carrières", href: "/#carrieres" },
+            { name: "Contact", href: "/#contact" }
           ].map((item) => (
             <Link
               key={item.name}
