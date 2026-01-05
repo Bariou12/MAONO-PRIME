@@ -6,13 +6,29 @@ interface ExpertiseDetailHeroProps {
   title: string;
   subtitle: string;
   tag: string;
+  description?: string;
+  bgText?: string;
 }
 
-export function ExpertiseDetailHero({ title, subtitle, tag }: ExpertiseDetailHeroProps) {
+export function ExpertiseDetailHero({ title, subtitle, tag, description, bgText }: ExpertiseDetailHeroProps) {
   const words = title.split(" ");
 
   return (
     <section className="relative min-h-[80vh] flex items-center pt-32 pb-20 overflow-hidden bg-background">
+      {/* Background Text Overlay */}
+      {bgText && (
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none -z-10 w-full text-center">
+          <motion.span
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 0.03, scale: 1 }}
+            transition={{ duration: 2, ease: "easeOut" }}
+            className="text-[25vw] font-bold text-accent whitespace-nowrap leading-none uppercase tracking-tighter"
+          >
+            {bgText}
+          </motion.span>
+        </div>
+      )}
+
       <div className="container px-6 relative z-10">
         <div className="max-w-5xl">
           <motion.div
@@ -44,16 +60,23 @@ export function ExpertiseDetailHero({ title, subtitle, tag }: ExpertiseDetailHer
             ))}
           </h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl"
-          >
-            <p className="text-xl md:text-3xl text-muted-foreground leading-tight font-medium">
-              {subtitle}
-            </p>
-          </motion.div>
+          <div className="flex flex-col md:flex-row md:items-end gap-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.2, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="max-w-2xl"
+            >
+              <p className="text-xl md:text-3xl text-white leading-tight font-medium mb-8">
+                {subtitle}
+              </p>
+              {description && (
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  {description}
+                </p>
+              )}
+            </motion.div>
+          </div>
         </div>
       </div>
 
