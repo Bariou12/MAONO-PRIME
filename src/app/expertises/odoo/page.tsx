@@ -10,6 +10,8 @@ import { ExpertiseDetailImpact } from "@/components/sections/expertise-detail/Ex
 import { ExpertiseDetailTarget } from "@/components/sections/expertise-detail/ExpertiseDetailTarget";
 import { ExpertiseDetailWhy } from "@/components/sections/expertise-detail/ExpertiseDetailWhy";
 import { ExpertiseDetailCTA } from "@/components/sections/expertise-detail/ExpertiseDetailCTA";
+import { ExpertiseDetailLogos } from "@/components/sections/expertise-detail/ExpertiseDetailLogos";
+import { ExpertiseDetailPartner } from "@/components/sections/expertise-detail/ExpertiseDetailPartner";
 
 export default function OdooExpertisePage() {
   const methodSteps = [
@@ -39,7 +41,34 @@ export default function OdooExpertisePage() {
     }
   ];
 
+  const worldLogos = [
+    { name: "Hyundai" },
+    { name: "Amnesty" },
+    { name: "WWF" },
+    { name: "Toyota" },
+    { name: "Auchan" }
+  ];
+
+  const clientLogos = [
+    { name: "Kifema Capital" },
+    { name: "DLC" },
+    { name: "CFPA Togo" },
+    { name: "La Parfumerie" },
+    { name: "Ramco" }
+  ];
+
   const scopes = [
+    {
+      title: "Nous intervenons sur :",
+      items: [
+        "Intégration et paramétrage Odoo",
+        "Développement de modules sur mesure",
+        "Automatisation des workflows métier",
+        "Tableaux de bord et reporting",
+        "Formation des équipes",
+        "Support et évolution continue"
+      ]
+    },
     {
       title: "Modules & Fonctionnalités",
       items: [
@@ -47,16 +76,6 @@ export default function OdooExpertisePage() {
         "Stocks & Gestion d'Inventaire",
         "Comptabilité & Finance (OHADA)",
         "RH, Paie & Recrutement",
-        "Reporting & Tableaux de bord BI"
-      ]
-    },
-    {
-      title: "Développements Spécifiques",
-      items: [
-        "Modules métiers sur mesure",
-        "Intégrations API (Paiement mobile, SMS)",
-        "Connecteurs E-commerce",
-        "Automatisation avancée des workflows",
         "Portails clients & fournisseurs"
       ]
     }
@@ -67,28 +86,27 @@ export default function OdooExpertisePage() {
     { name: "Python" },
     { name: "PostgreSQL" },
     { name: "JavaScript / OWL" },
-    { name: "XML / QWeb" },
     { name: "Docker" },
     { name: "AWS / Cloud" }
   ];
 
   const caseStudies = [
     {
-      title: "Transformation Digitale Institutionnelle",
-      description: "Mise en place d’un système Odoo interconnecté pour automatiser les déclarations fiscales et améliorer la transparence d'une institution publique.",
+      title: "Efficacité Opérationnelle",
+      description: "Du grand groupe de distribution à la PME industrielle, nous transformons les processus complexes en flux fluides.",
       results: [
-        "Réduction de 40% des erreurs manuelles",
-        "Meilleure gouvernance des données",
-        "Visibilité financière en temps réel"
+        "Visibilité managériale accrue",
+        "Fiabilité des données centralisées",
+        "Capacité de décision en temps réel"
       ]
     }
   ];
 
   const targets = [
-    { title: "Institutions & Gouvernements" },
+    { title: "Institutions & Administrations" },
     { title: "PME & Grandes Entreprises" },
     { title: "Organisations Multi-sites" },
-    { title: "Startups en Croissance" }
+    { title: "Structures en Croissance" }
   ];
 
   const reasons = [
@@ -101,8 +119,8 @@ export default function OdooExpertisePage() {
       description: "Nous ne vendons pas un logiciel, mais une solution qui s'adapte à votre manière de travailler."
     },
     {
-      title: "Accompagnement Complet",
-      description: "De l'analyse stratégique à la formation finale, nous sommes vos partenaires de transformation."
+      title: "Vision Long Terme",
+      description: "Un accompagnement qui va au-delà du déploiement pour assurer la pérennité de votre système."
     }
   ];
 
@@ -113,15 +131,34 @@ export default function OdooExpertisePage() {
       
       <ExpertiseDetailHero 
         tag="Expertise Technique"
-        title="Intégration Odoo & Systèmes d’Entreprise"
-        subtitle="Automatiser, centraliser et piloter vos processus métiers grâce à des systèmes ERP intelligents et évolutifs."
+        title="Intégration & développement Odoo"
+        subtitle="Le système qui structure, automatise et transforme votre organisation."
+        description="Nous accompagnons les organisations dans l’intégration et la personnalisation d’Odoo, un logiciel de gestion professionnel qui combine ERP, CRM et automatisation métier."
+        bgText="ODOO"
       />
       
       <ExpertiseDetailContext 
-        content={`De nombreuses organisations africaines utilisent encore des processus manuels, fragmentés ou non connectés.\n\nCela entraîne des pertes de temps, des erreurs, un manque de visibilité et une difficulté à prendre des décisions fiables.`}
+        content={`Beaucoup d’organisations utilisent encore des outils dispersés : fichiers Excel, logiciels non connectés, processus manuels.\n\nRésultat : perte de temps, erreurs, manque de visibilité et difficulté à piloter l’activité.\n\nOdoo permet de centraliser l’ensemble des données et des processus dans une seule plateforme cohérente, évolutive et sécurisée.`}
+      />
+
+      <ExpertiseDetailLogos 
+        title="Ils utilisent Odoo"
+        subtitle="Odoo est utilisé par des milliers d’organisations à travers le monde, dans des secteurs variés et exigeants."
+        logos={worldLogos}
+      />
+
+      <ExpertiseDetailPartner 
+        title="Maono, partenaire Odoo enregistré au Togo"
+        description="Initialement utilisatrice d’Odoo, Maono est devenue partenaire officiel en 2020. Ce choix s’est imposé naturellement grâce à la flexibilité d’Odoo et sa capacité à s’adapter aux réalités locales."
+        history="Forte de cette expérience, Maono accompagne aujourd’hui des organisations de tailles et de secteurs variés dans l’intégration, le déploiement et l’évolution de leurs systèmes Odoo."
       />
       
       <ExpertiseDetailMethod steps={methodSteps} />
+
+      <ExpertiseDetailLogos 
+        title="Ils nous font confiance pour Odoo"
+        logos={clientLogos}
+      />
       
       <ExpertiseDetailScope scopes={scopes} />
       
@@ -133,7 +170,7 @@ export default function OdooExpertisePage() {
       
       <ExpertiseDetailWhy reasons={reasons} />
       
-      <ExpertiseDetailCTA title="Vous souhaitez automatiser et structurer vos processus métiers ?" />
+      <ExpertiseDetailCTA title="Vous souhaitez intégrer Odoo dans votre organisation ?" />
       
       <Footer />
       
