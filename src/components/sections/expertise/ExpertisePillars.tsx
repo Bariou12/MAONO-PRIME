@@ -2,11 +2,13 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
 
 const PILLARS = [
   {
     id: "strategy",
     title: "Stratégie & Transformation Digitale",
+    href: "/expertises/strategie",
     description: "Nous accompagnons les organisations dans la définition et la mise en œuvre de leur stratégie digitale, en alignant vision, objectifs business et technologies.",
     items: [
       "Audit digital et diagnostic stratégique",
@@ -19,6 +21,7 @@ const PILLARS = [
   {
     id: "design",
     title: "UX/UI & Design Créatif",
+    href: "/expertises/design",
     description: "Le design est chez Maono un levier de performance, d’identité et d’adoption des systèmes digitaux.",
     items: [
       "UX research & design thinking",
@@ -31,6 +34,7 @@ const PILLARS = [
   {
     id: "odoo",
     title: "Odoo & Systèmes d’Entreprise",
+    href: "/expertises/odoo",
     description: "Maono est spécialisée dans l’intégration d’Odoo ERP pour automatiser, centraliser et optimiser les processus métiers.",
     items: [
       "Intégration et personnalisation Odoo",
@@ -44,6 +48,7 @@ const PILLARS = [
   {
     id: "dev",
     title: "Développement Web, Mobile & Plateformes",
+    href: "/expertises/developpement",
     description: "Nous concevons des applications et plateformes robustes, scalables et adaptées aux usages africains.",
     items: [
       "Développement web & mobile (React, Flutter, Node.js)",
@@ -56,6 +61,7 @@ const PILLARS = [
   {
     id: "ai",
     title: "Intelligence Artificielle Appliquée",
+    href: "/expertises/ia",
     description: "Maono intègre l’IA de manière concrète et utile pour améliorer la prise de décision, l’automatisation et l’expérience utilisateur.",
     items: [
       "IA générative & assistants métiers",
@@ -94,13 +100,15 @@ export function ExpertisePillars() {
                   <p className="text-xl text-muted-foreground leading-relaxed mb-8">
                     {pillar.description}
                   </p>
-                  <motion.div 
-                    whileHover={{ x: 10 }}
-                    className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-white cursor-pointer group/link"
-                  >
-                    Voir des projets liés
-                    <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
-                  </motion.div>
+                  <Link href={pillar.href}>
+                    <motion.div 
+                      whileHover={{ x: 10 }}
+                      className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-white cursor-pointer group/link"
+                    >
+                      Découvrir l&apos;expertise
+                      <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
+                    </motion.div>
+                  </Link>
                 </div>
 
                 {/* List Side */}
