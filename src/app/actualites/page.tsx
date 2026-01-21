@@ -8,20 +8,31 @@ import { ActualitesHero } from "@/components/sections/actualites/ActualitesHero"
 import { ActualitesList } from "@/components/sections/actualites/ActualitesList";
 import { actualites } from "@/lib/data/actualites";
 
+type CategoryFilter = "all" | "podcast" | "video" | "article";
+
 export default function ActualitesPage() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [activeFilter, setActiveFilter] = useState<CategoryFilter>("all");
 
   const filteredActualites = useMemo(() => {
-    if (!searchQuery.trim()) return actualites;
+    let result = actualites;
     
-    const query = searchQuery.toLowerCase();
-    return actualites.filter(
-      (item) =>
-        item.title.toLowerCase().includes(query) ||
-        item.excerpt.toLowerCase().includes(query) ||
-        item.tags?.some((tag) => tag.toLowerCase().includes(query))
-    );
-  }, [searchQuery]);
+    if (activeFilter !== "all") {
+      result = result.filter((item) => item.category === activeFilter);
+    }
+    
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(
+        (item) =>
+          item.title.toLowerCase().includes(query) ||
+          item.excerpt.toLowerCase().includes(query) ||
+          item.tags?.some((tag) => tag.toLowerCase().includes(query))
+      );
+    }
+    
+    return result;
+  }, [searchQuery, activeFilter]);
 
   return (
     <main className="relative min-h-screen">
@@ -31,6 +42,8 @@ export default function ActualitesPage() {
       <ActualitesHero 
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
+        activeFilter={activeFilter}
+        onFilterChange={setActiveFilter}
       />
       
       <ActualitesList actualites={filteredActualites} />
