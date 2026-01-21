@@ -1,14 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Search } from "lucide-react";
+import { Search, Headphones, Video, FileText } from "lucide-react";
+
+type CategoryFilter = "all" | "podcast" | "video" | "article";
 
 interface ActualitesHeroProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
+  activeFilter: CategoryFilter;
+  onFilterChange: (filter: CategoryFilter) => void;
 }
 
-export function ActualitesHero({ searchQuery, onSearchChange }: ActualitesHeroProps) {
+const filters: { value: CategoryFilter; label: string; icon: React.ReactNode }[] = [
+  { value: "all", label: "Tous", icon: null },
+  { value: "podcast", label: "Podcasts", icon: <Headphones size={16} /> },
+  { value: "video", label: "Vidéos", icon: <Video size={16} /> },
+  { value: "article", label: "Articles", icon: <FileText size={16} /> },
+];
+
+export function ActualitesHero({ searchQuery, onSearchChange, activeFilter, onFilterChange }: ActualitesHeroProps) {
   return (
     <section className="relative min-h-[60vh] w-full flex flex-col items-center justify-center overflow-hidden bg-background pt-32 pb-16">
       <div className="absolute inset-0 z-0">
@@ -46,7 +57,7 @@ export function ActualitesHero({ searchQuery, onSearchChange }: ActualitesHeroPr
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="relative max-w-2xl mx-auto"
+          className="relative max-w-2xl mx-auto mb-8"
         >
           <div className="relative">
             <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
@@ -58,6 +69,28 @@ export function ActualitesHero({ searchQuery, onSearchChange }: ActualitesHeroPr
               className="w-full pl-14 pr-6 py-4 bg-zinc-900/80 border border-white/10 rounded-full text-white placeholder:text-muted-foreground focus:outline-none focus:border-accent/50 transition-colors"
             />
           </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center justify-center gap-3"
+        >
+          {filters.map((filter) => (
+            <button
+              key={filter.value}
+              onClick={() => onFilterChange(filter.value)}
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
+                activeFilter === filter.value
+                  ? "bg-accent text-white"
+                  : "bg-zinc-900/60 text-muted-foreground hover:bg-zinc-800 hover:text-white border border-white/10"
+              }`}
+            >
+              {filter.icon}
+              <span>{filter.label}</span>
+            </button>
+          ))}
         </motion.div>
       </div>
     </section>
